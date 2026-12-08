@@ -31,9 +31,8 @@ const isHome = Astro.url.pathname === '/';
     <meta property="og:image" content={new URL(image, Astro.site)} />
     <meta property="og:url" content={canonical} />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@200;300;400;500&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   </head>
   <body>
     <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -43,9 +42,9 @@ const isHome = Astro.url.pathname === '/';
         <span>WEVERY</span>
       </a>
       <nav class="top__nav" aria-label="주요 메뉴">
-        <a href="/#games">게임</a>
-        <a href="/#side" data-reveal-side>사이드 프로젝트</a>
-        <a href="/#studio">스튜디오</a>
+        <a href="/#games">Games</a>
+        <a href="/#side" data-reveal-side>Side Projects</a>
+        <a href="/#studio">Studio</a>
       </nav>
     </header>
     <main id="main">
@@ -93,6 +92,18 @@ const isHome = Astro.url.pathname === '/';
 </script>
 
 <style is:global>
+  @font-face {
+    font-family: 'GmarketSans';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansMedium.woff') format('woff');
+    font-weight: 500;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'GmarketSans';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansBold.woff') format('woff');
+    font-weight: 700;
+    font-display: swap;
+  }
   :root {
     --night: #121433;
     --deep: #0d0f29;
@@ -101,8 +112,9 @@ const isHome = Astro.url.pathname === '/';
     --haze: #a9a5cf;
     --star: #ffd36e;
     --line: rgba(169, 165, 207, 0.18);
-    --serif: 'Hahmlet', 'Noto Serif KR', serif;
-    --sans: 'IBM Plex Sans KR', system-ui, sans-serif;
+    /* 제목: G마켓 산스 (한글·영문 모두), 본문: Pretendard */
+    --display: 'GmarketSans', 'Pretendard Variable', sans-serif;
+    --sans: 'Pretendard Variable', Pretendard, system-ui, sans-serif;
     --wrap: min(1180px, calc(100vw - 48px));
     color-scheme: dark;
   }
@@ -133,11 +145,11 @@ const isHome = Astro.url.pathname === '/';
   h1,
   h2,
   h3 {
-    font-family: var(--serif);
-    font-weight: 300;
-    line-height: 1.25;
+    font-family: var(--display);
+    font-weight: 700;
+    line-height: 1.22;
     margin: 0;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.02em;
   }
   p {
     margin: 0;
@@ -234,10 +246,10 @@ const isHome = Astro.url.pathname === '/';
     align-items: center;
     gap: 10px;
     text-decoration: none;
-    font-family: var(--serif);
-    font-weight: 500;
+    font-family: var(--display);
+    font-weight: 700;
     font-size: 19px;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.03em;
   }
   .top__nav {
     display: flex;
@@ -245,11 +257,16 @@ const isHome = Astro.url.pathname === '/';
     font-size: 15px;
   }
   .top__nav a {
-    color: var(--haze);
+    font-family: var(--display);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    color: var(--moon);
+    opacity: 0.78;
     text-decoration: none;
   }
   .top__nav a:hover {
-    color: var(--moon);
+    opacity: 1;
   }
   @media (max-width: 640px) {
     .top__nav {

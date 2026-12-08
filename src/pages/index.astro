@@ -14,7 +14,8 @@ import { games, sides, pathOf } from '../data/site';
     </svg>
     <svg class="hero__dot" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#ffd36e"></circle></svg>
     <div class="hero__text wrap">
-      <h1>쉽게 즐길 수 있는<br />작은 게임을 만듭니다</h1>
+      <h1 aria-label="We make little games">We make<span>little games</span></h1>
+      <p class="hero__ko">쉽게 즐길 수 있는 작은 게임을 만듭니다</p>
       <p class="hero__lead">WEVERY는 혼자 꾸려 가는 게임 스튜디오입니다.<br />게임을 만들고, 만드는 과정을 나눕니다.</p>
       <div class="hero__actions">
         <a class="btn btn--star" href="https://metelier.weverystudio.com/">메틀리에 해 보기</a>
@@ -109,27 +110,27 @@ import { games, sides, pathOf } from '../data/site';
   }
   .hero__glow {
     position: absolute;
-    right: 6%;
-    top: 12%;
-    width: 46vmin;
-    height: 46vmin;
+    right: 5%;
+    top: 6%;
+    width: 40vmin;
+    height: 40vmin;
     border-radius: 50%;
     background: radial-gradient(closest-side, rgba(255, 211, 110, 0.16), rgba(255, 211, 110, 0));
     pointer-events: none;
   }
   .hero__sparkle {
     position: absolute;
-    right: calc(6% + 7vmin);
-    top: calc(12% + 7vmin);
-    width: 32vmin;
-    height: 32vmin;
+    right: calc(5% + 9vmin);
+    top: calc(6% + 9vmin);
+    width: 22vmin;
+    height: 22vmin;
     filter: drop-shadow(0 0 28px rgba(255, 211, 110, 0.35));
     animation: glint 1.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s both;
   }
   .hero__dot {
     position: absolute;
-    right: calc(6% + 3vmin);
-    top: calc(12% + 38vmin);
+    right: calc(5% + 5vmin);
+    top: calc(6% + 31vmin);
     width: 3.2vmin;
     height: 3.2vmin;
     animation: dot 1s ease-out 1.3s both;
@@ -168,13 +169,26 @@ import { games, sides, pathOf } from '../data/site';
     position: relative;
   }
   .hero h1 {
-    font-size: clamp(42px, 7.4vw, 104px);
-    font-weight: 200;
-    line-height: 1.12;
-    letter-spacing: -0.025em;
+    font-size: clamp(48px, 8.6vw, 128px);
+    font-weight: 700;
+    line-height: 0.98;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+  }
+  .hero h1 span {
+    display: block;
+    color: var(--star);
+  }
+  .hero__ko {
+    margin-top: 30px;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(22px, 2.6vw, 34px);
+    letter-spacing: -0.02em;
+    line-height: 1.35;
   }
   .hero__lead {
-    margin-top: 28px;
+    margin-top: 14px;
     font-size: clamp(16px, 1.5vw, 19px);
     color: var(--haze);
     max-width: 34em;
@@ -207,7 +221,7 @@ import { games, sides, pathOf } from '../data/site';
 
   .section-title {
     font-size: clamp(30px, 3.6vw, 46px);
-    font-weight: 300;
+    font-weight: 700;
   }
 
   /* 게임 */
@@ -237,11 +251,11 @@ import { games, sides, pathOf } from '../data/site';
   .game h3 {
     margin-top: 10px;
     font-size: clamp(36px, 4.4vw, 60px);
-    font-weight: 300;
+    font-weight: 700;
   }
   .game__sub {
     margin-top: 2px;
-    font-family: var(--serif);
+    font-family: var(--display);
     font-size: clamp(20px, 2vw, 26px);
     color: var(--haze);
   }
@@ -367,8 +381,8 @@ import { games, sides, pathOf } from '../data/site';
     gap: 40px;
   }
   .studio__big {
-    font-family: var(--serif);
-    font-weight: 300;
+    font-family: var(--display);
+    font-weight: 500;
     font-size: clamp(24px, 2.6vw, 34px);
     line-height: 1.45;
   }
