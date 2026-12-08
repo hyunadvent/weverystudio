@@ -121,7 +121,7 @@ export const projects: Project[] = [
     line: '우리 아이에게 맞춰 답하는 AI 육아 상담 앱',
     summary: '아이의 기질과 부모의 양육 성향을 함께 살피고 답합니다. 상담이 쌓일수록 우리 아이를 더 잘 아는 상담사가 됩니다.',
     status: '사이드 프로젝트',
-    hero: { src: '/media/urisam/tour.mp4', poster: '/media/urisam/tour.jpg', label: '우리쌤의 홈, 상담, 기록, 성장, 내 정보 화면 시안', tall: true },
+    hero: { src: '/media/urisam/tour.mp4', poster: '/media/urisam/tour.jpg', label: '우리쌤의 첫 소개, 홈, 상담 기록과 조언, 아이와 부모의 기질 입력 화면', tall: true },
     more: [],
     features: [
       { title: '기질과 양육 성향', body: '온보딩 설문으로 아이의 기질 아홉 가지 차원과 부모의 양육 성향을 함께 살핍니다.' },
@@ -136,11 +136,12 @@ export const projects: Project[] = [
     ],
     stack: ['Flutter', 'Spring Boot', 'FastAPI', 'ChromaDB', 'PostgreSQL'],
     shots: [
-      { src: '/media/urisam/screen-00.png', alt: '우리쌤 홈 화면 시안', tall: true },
-      { src: '/media/urisam/screen-01.png', alt: '상담 방식을 고르는 화면 시안', tall: true },
-      { src: '/media/urisam/screen-03.png', alt: '성장 기록 화면 시안', tall: true },
+      { src: '/media/urisam/app-home.png', alt: '아이의 기질과 오늘의 한마디가 보이는 홈 화면', tall: true },
+      { src: '/media/urisam/app-advice.png', alt: '아이의 기질에 맞춘 우리쌤의 조언 화면', tall: true },
+      { src: '/media/urisam/app-child.png', alt: '아이의 기질을 묻는 설문 화면', tall: true },
+      { src: '/media/urisam/app-parent.png', alt: '부모의 양육 성향을 묻는 설문 화면', tall: true },
     ],
-    note: '화면은 디자인 시스템 문서의 시안입니다. 시안 속 이름은 예시로 바꾸었습니다.',
+    note: '화면은 지금 앱에서 찍었습니다. 화면 속 아이 이름은 예시로 바꾸었습니다.',
   },
   {
     slug: 'urihabit',
