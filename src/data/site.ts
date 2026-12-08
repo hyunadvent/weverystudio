@@ -149,7 +149,7 @@ export const projects: Project[] = [
     line: '매일 도트 하나씩, 그림이 완성되는 습관 앱',
     summary: '습관을 지킨 날마다 도트를 하나 채우면 그림이 한 장 완성됩니다. 기록은 서버에 남아 앱을 지웠다 다시 깔아도 그대로입니다.',
     status: '사이드 프로젝트',
-    hero: { src: '/media/urihabit/tour.mp4', poster: '/media/urihabit/tour.jpg', label: '우리습관의 시작, 홈, 도트 채우기, 완성, 갤러리 화면 시안', tall: true },
+    hero: { src: '/media/urihabit/tour.mp4', poster: '/media/urihabit/tour.jpg', label: '우리습관의 시작, 홈, 도트 채우기, 메모, 미션 화면', tall: true },
     more: [],
     features: [
       { title: '도트가 주인공', body: '숫자 대신 그림으로 말합니다. "18일 달성"이 아니라 "그림이 18/30 채워졌어요".' },
@@ -164,12 +164,12 @@ export const projects: Project[] = [
     ],
     stack: ['Flutter', 'Spring Boot', 'PostgreSQL', 'Vue 3'],
     shots: [
-      { src: '/media/urihabit/screen-04.png', alt: '오늘 채울 습관이 모인 홈 화면 시안', tall: true },
-      { src: '/media/urihabit/screen-05.png', alt: '도트를 채우는 화면 시안', tall: true },
-      { src: '/media/urihabit/screen-06.png', alt: '그림 완성 축하 화면 시안', tall: true },
-      { src: '/media/urihabit/screen-07.png', alt: '완성한 그림이 모인 갤러리 화면 시안', tall: true },
+      { src: '/media/urihabit/app-home.png', alt: '습관마다 그림이 채워지는 홈 화면', tall: true },
+      { src: '/media/urihabit/app-dots.png', alt: '오늘 도트를 채운 습관 화면', tall: true },
+      { src: '/media/urihabit/app-memo.png', alt: '그날의 메모를 남기는 화면', tall: true },
+      { src: '/media/urihabit/app-missions.png', alt: '미션을 깨면 새 색상을 받는 미션 화면', tall: true },
     ],
-    note: '화면은 UX/UI 설계서의 시안입니다.',
+    note: '화면은 지금 앱에서 찍었습니다.',
   },
 ];
 
