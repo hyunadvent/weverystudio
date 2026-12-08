@@ -17,3 +17,8 @@ http://localhost:4321/ 에서 열립니다. `npm run build` 하면 `dist/` 에 �
 - 디자인 원칙(색, 글꼴, 하지 않는 것): `DESIGN.md`
 - 영상과 그림: `public/media/<프로젝트>/`. 메틀리에와 hold & seek 영상은 실제 게임을 녹화한 것이고, 우리쌤·우리습관 영상은 설계서의 화면 시안을 이어 붙인 것입니다.
 - 개발 기간(날짜, 기간, 커밋 수)은 사이트에 쓰지 않습니다.
+
+## 배포
+
+`main` 에 push 하면 `.github/workflows/deploy.yml` 이 사이트를 만들어 GitHub Pages 에 올립니다.
+저장소 Settings → Pages 에서 Source 는 GitHub Actions, Custom domain 은 `weverystudio.com` 으로 둡니다.
