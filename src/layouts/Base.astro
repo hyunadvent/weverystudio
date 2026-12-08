@@ -44,7 +44,7 @@ const isHome = Astro.url.pathname === '/';
       </a>
       <nav class="top__nav" aria-label="주요 메뉴">
         <a href="/#games">게임</a>
-        <a href="/#side">사이드 프로젝트</a>
+        <a href="/#side" data-reveal-side>사이드 프로젝트</a>
         <a href="/#studio">스튜디오</a>
       </nav>
     </header>
@@ -71,6 +71,26 @@ const isHome = Astro.url.pathname === '/';
     </footer>
   </body>
 </html>
+
+<script>
+  // 사이드 프로젝트 구역은 숨겨 두었다가, 머리말에서 누르거나 #side 로 들어오면 연다
+  const side = document.getElementById('side');
+  const open = (scroll: boolean) => {
+    if (!side) return false;
+    side.hidden = false;
+    if (scroll) side.scrollIntoView({ block: 'start' });
+    return true;
+  };
+  if (location.hash === '#side') requestAnimationFrame(() => open(true));
+  for (const a of document.querySelectorAll<HTMLAnchorElement>('a[href="/#side"]')) {
+    a.addEventListener('click', (e) => {
+      if (open(true)) {
+        e.preventDefault();
+        history.replaceState(null, '', '#side');
+      }
+    });
+  }
+</script>
 
 <style is:global>
   :root {
@@ -236,7 +256,7 @@ const isHome = Astro.url.pathname === '/';
       gap: 16px;
       font-size: 14px;
     }
-    .top__nav a:nth-child(2) {
+    .top__nav a:nth-child(3) {
       display: none;
     }
   }

@@ -20,6 +20,7 @@ const tall = !!p.hero.tall;
         {p.icon && <img class="proj__icon" src={p.icon} alt="" width="72" height="72" />}
         <h1>{p.name}</h1>
       </div>
+      {p.subtitle && <p class="proj__sub">{p.subtitle}</p>}
       <p class="proj__line">{p.line}</p>
       {
         p.link && (
@@ -64,20 +65,22 @@ const tall = !!p.hero.tall;
       <div class="proj__steps-head">
         <h2 id="steps-title">만드는 과정</h2>
         <p class="muted">
-          {p.kind === 'games' ? '어디서 시작해 무엇을 거쳐 왔는지 차례대로 적었습니다.' : '설계서를 먼저 쓰고, 그 설계서를 따라 만들었습니다.'}
+          {p.stepsHidden ? '' : p.kind === 'games' ? '어디서 시작해 무엇을 거쳐 왔는지 차례대로 적었습니다.' : '설계서를 먼저 쓰고, 그 설계서를 따라 만들었습니다.'}
         </p>
       </div>
-      <ol class="steps">
-        {
-          p.steps.map((s, i) => (
+      {p.stepsHidden ? (
+        <p class="steps-hidden muted">만드는 과정은 아직 공개하지 않았습니다. 보여 드릴 수 있을 때 이곳에 차례대로 적겠습니다.</p>
+      ) : (
+        <ol class="steps">
+          {p.steps.map((s, i) => (
             <li class="step">
               <span class="step__no">{i + 1}</span>
               <h3>{s.title}</h3>
               <p class="muted">{s.body}</p>
             </li>
-          ))
-        }
-      </ol>
+          ))}
+        </ol>
+      )}
       <p class="proj__stack">
         <span class="muted">만든 도구</span>
         {p.stack.join(', ')}
@@ -135,6 +138,17 @@ const tall = !!p.hero.tall;
     font-size: clamp(48px, 7vw, 96px);
     font-weight: 200;
     letter-spacing: -0.02em;
+  }
+  .proj__sub {
+    margin-top: 6px;
+    font-family: var(--serif);
+    font-size: clamp(24px, 3vw, 38px);
+    color: var(--haze);
+  }
+  .steps-hidden {
+    align-self: center;
+    padding: 28px 0;
+    border-top: 1px solid var(--line);
   }
   .proj__line {
     margin-top: 14px;

@@ -32,6 +32,7 @@ import { games, sides, pathOf } from '../data/site';
           <div class="game__text">
             <p class="game__status">{g.status}</p>
             <h3>{g.name}</h3>
+            {g.subtitle && <p class="game__sub">{g.subtitle}</p>}
             <p class="game__line">{g.line}</p>
             <p class="game__summary muted">{g.summary}</p>
             <div class="game__actions">
@@ -41,7 +42,7 @@ import { games, sides, pathOf } from '../data/site';
                 </a>
               )}
               <a class="textlink" href={pathOf(g)}>
-                만드는 과정 보기
+                {g.stepsHidden ? '자세히 보기' : '만드는 과정 보기'}
               </a>
             </div>
           </div>
@@ -59,7 +60,7 @@ import { games, sides, pathOf } from '../data/site';
     </article>
   </section>
 
-  <section class="side" id="side" aria-labelledby="side-title">
+  <section class="side" id="side" aria-labelledby="side-title" hidden>
     <div class="wrap">
       <div class="side__head">
         <h2 class="section-title" id="side-title">게임 밖에서</h2>
@@ -238,6 +239,12 @@ import { games, sides, pathOf } from '../data/site';
     font-size: clamp(36px, 4.4vw, 60px);
     font-weight: 300;
   }
+  .game__sub {
+    margin-top: 2px;
+    font-family: var(--serif);
+    font-size: clamp(20px, 2vw, 26px);
+    color: var(--haze);
+  }
   .game__line {
     margin-top: 10px;
     font-size: 19px;
@@ -289,7 +296,10 @@ import { games, sides, pathOf } from '../data/site';
     }
   }
 
-  /* 사이드 프로젝트 */
+  /* 사이드 프로젝트: 처음에는 숨겨 두고, 머리말의 "사이드 프로젝트" 를 누르면 보인다 */
+  .side[hidden] {
+    display: none;
+  }
   .side {
     margin-top: 170px;
     padding: 120px 0 130px;

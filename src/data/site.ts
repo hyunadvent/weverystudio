@@ -18,6 +18,10 @@ export type Project = {
   slug: string;
   kind: 'games' | 'side';
   name: string;
+  /** 이름 옆에 붙는 부제 */
+  subtitle?: string;
+  /** 만드는 과정을 아직 공개하지 않으면 true */
+  stepsHidden?: boolean;
   /** 한 줄 소개 */
   line: string;
   /** 첫 화면에 쓰는 짧은 글 */
@@ -81,11 +85,13 @@ export const projects: Project[] = [
     slug: 'hold-and-seek',
     kind: 'games',
     name: 'Hold & Seek',
+    subtitle: 'The Last Rampart',
+    stepsHidden: true,
     line: '성벽을 지키고, 안개 낀 땅을 탐험하는 픽셀 게임',
     summary:
       '디펜스에서 성벽을 지킨 만큼 탐색에서 안개를 걷어 낼 수 있습니다. 탐색에서 없애지 못한 몬스터의 근원은 다음 디펜스로 몰려옵니다. 지키는 일과 찾는 일이 서로 이어지는 게임입니다.',
     status: '만드는 중',
-    hero: { src: '/media/hold-and-seek/defense.mp4', poster: '/media/hold-and-seek/defense.jpg', label: '성벽 위의 영웅들이 몰려오는 몬스터를 막는 디펜스 전투', pixel: true },
+    hero: { src: '/media/hold-and-seek/boss.mp4', poster: '/media/hold-and-seek/boss.jpg', label: '나무 방책을 친 성벽 앞에 보스가 나타나고, 영웅들이 스킬과 스크롤로 맞서는 보스전', pixel: true },
     more: [{ src: '/media/hold-and-seek/battle.mp4', poster: '/media/hold-and-seek/battle.jpg', label: '탐색 중에 만난 몬스터 무리와 싸우는 탐색 전투', pixel: true }],
     features: [
       { title: '한 판은 디펜스와 탐색', body: '디펜스 한 번, 탐색 한 번이 한 판입니다. 디펜스 점수가 탐색에서 안개를 걷는 횟수를 정합니다.' },
@@ -102,10 +108,11 @@ export const projects: Project[] = [
     ],
     stack: ['Godot 4', 'GDScript'],
     shots: [
-      { src: '/media/hold-and-seek/defense-16.jpg', alt: '성벽을 향해 몰려오는 몬스터 무리', pixel: true },
+      { src: '/media/hold-and-seek/boss-meteor.jpg', alt: '보스와 몬스터 무리 위로 떨어진 메테오 스크롤', pixel: true },
+      { src: '/media/hold-and-seek/boss-skills.jpg', alt: '보스전에서 영웅들이 스킬을 쓰는 모습', pixel: true },
       { src: '/media/hold-and-seek/battle-9.jpg', alt: '초원에서 벌어진 탐색 전투', pixel: true },
     ],
-    note: '만드는 중인 화면입니다. 이름(가제)과 그림, 수치는 바뀔 수 있습니다.',
+    note: '만드는 중인 화면입니다. 이름(가제)과 그림, 수치는 바뀔 수 있습니다. 보스전 영상은 보스가 일찍 나오게 하고 스크롤을 미리 들려 둔 녹화용 장면입니다.',
   },
   {
     slug: 'urisam',
