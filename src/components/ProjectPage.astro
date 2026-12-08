@@ -81,6 +81,22 @@ const tall = !!p.hero.tall;
       )
     }
 
+    {
+      p.mobile && (
+        <section class="proj__mobile" aria-labelledby="mobile-title">
+          <div class="wrap proj__mobile-head">
+            <h2 id="mobile-title">휴대폰에서</h2>
+            <p class="muted">설치하지 않고 휴대폰 브라우저에서 바로 열립니다. 세로 화면에서는 이렇게 보입니다.</p>
+          </div>
+          <div class="phones">
+            {p.mobile.map((m) => (
+              <img src={m.src} alt={m.alt} width="540" height="1169" loading="lazy" />
+            ))}
+          </div>
+        </section>
+      )
+    }
+
     <section class="proj__steps wrap" aria-labelledby="steps-title">
       <div class="proj__steps-head">
         <h2 id="steps-title">만드는 과정</h2>
@@ -308,6 +324,46 @@ const tall = !!p.hero.tall;
   .proj__caption {
     margin-top: 12px;
     font-size: 14px;
+  }
+
+  /* 휴대폰 화면: 가로로 늘어놓고, 좁으면 옆으로 밀어 본다 */
+  .proj__mobile {
+    margin-top: 150px;
+  }
+  .proj__mobile h2 {
+    font-size: clamp(30px, 3.6vw, 46px);
+  }
+  .proj__mobile-head p {
+    margin-top: 16px;
+  }
+  .phones {
+    margin-top: 44px;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(170px, 1fr);
+    gap: 22px;
+    width: var(--wrap);
+    margin-inline: auto;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .phones::-webkit-scrollbar {
+    display: none;
+  }
+  .phones img {
+    width: 100%;
+    height: auto;
+    scroll-snap-align: start;
+    filter: drop-shadow(0 26px 40px rgba(0, 0, 0, 0.45));
+  }
+  .phones img:nth-child(even) {
+    margin-top: 48px;
+  }
+  @media (max-width: 860px) {
+    .phones {
+      grid-auto-columns: 46%;
+    }
   }
 
   /* 만드는 과정: 별을 잇는 선 */

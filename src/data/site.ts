@@ -37,6 +37,8 @@ export type Project = {
   steps: Step[];
   stack: string[];
   shots: Shot[];
+  /** 휴대폰 세로 화면 예시 */
+  mobile?: Shot[];
   note?: string;
 };
 
@@ -79,6 +81,14 @@ export const projects: Project[] = [
       { src: '/media/metelier/08-decorated.jpg', alt: '별 무늬 벽지와 트리로 꾸민 화실' },
       { src: '/media/metelier/07-exhibit.jpg', alt: '명화 세 점이 걸린 전시관' },
       { src: '/media/metelier/02-picker-normal.jpg', alt: '그림 고르기 창' },
+    ],
+    mobile: [
+      { src: '/media/metelier/mobile/atelier.webp', alt: '휴대폰에서 본 화실. 토끼 화가가 이젤 앞에 서 있다' },
+      { src: '/media/metelier/mobile/picker.webp', alt: '휴대폰에서 칠할 그림을 고르는 화면' },
+      { src: '/media/metelier/mobile/coloring.webp', alt: '휴대폰에서 별이 빛나는 밤을 칠하는 화면' },
+      { src: '/media/metelier/mobile/painter.webp', alt: '칠한 그림의 화가를 알려 주는 카드' },
+      { src: '/media/metelier/mobile/decorated.webp', alt: '휴대폰에서 본 꾸민 화실' },
+      { src: '/media/metelier/mobile/furniture.webp', alt: '화실에 놓을 가구를 고르는 화면' },
     ],
     note: '화면은 실제 게임을 녹화한 것입니다. 칠한 상태와 전시관의 그림은 미리 채워 둔 저장본입니다.',
   },

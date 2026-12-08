@@ -35,7 +35,7 @@ import { games, sides, pathOf } from '../data/site';
             <h3>{g.name}</h3>
             {g.subtitle && <p class="game__sub">{g.subtitle}</p>}
             <p class="game__line">{g.line}</p>
-            <p class="game__summary muted">{g.summary}</p>
+            {!g.locked && <p class="game__summary muted">{g.summary}</p>}
             <div class="game__actions">
               {g.link && (
                 <a class="btn btn--line" href={g.link.href}>
