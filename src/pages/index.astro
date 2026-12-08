@@ -43,7 +43,7 @@ import { games, sides, pathOf } from '../data/site';
                 </a>
               )}
               <a class="textlink" href={pathOf(g)}>
-                {g.stepsHidden ? '자세히 보기' : '만드는 과정 보기'}
+                {g.locked ? '자세히 보기' : '만드는 과정 보기'}
               </a>
             </div>
           </div>
@@ -61,11 +61,11 @@ import { games, sides, pathOf } from '../data/site';
     </article>
   </section>
 
-  <section class="side" id="side" aria-labelledby="side-title" hidden>
+  <section class="side" id="side" aria-labelledby="side-title">
     <div class="wrap">
       <div class="side__head">
         <h2 class="section-title" id="side-title">게임 밖에서</h2>
-        <p class="muted">스튜디오의 사이드 프로젝트입니다. 게임은 아니지만, 게임처럼 혼자 설계하고 혼자 만들었습니다.</p>
+        <p class="muted">스튜디오의 사이드 프로젝트입니다. 게임 개발 전에 진행한 프로젝트로 게임 개발로 인해 중단 된 상태입니다.</p>
       </div>
       <div class="side__list">
         {
@@ -90,7 +90,7 @@ import { games, sides, pathOf } from '../data/site';
   <section class="studio wrap" id="studio" aria-labelledby="studio-title">
     <h2 class="section-title" id="studio-title">스튜디오</h2>
     <div class="studio__body">
-      <p class="studio__big">기획도, 그림도, 코드도 한 사람이 만듭니다.</p>
+      <p class="studio__big">기획도 그림도 개발도 혼자서 천천히 진행하고 있습니다.</p>
       <p class="muted">
         WEVERY는 1인 게임 스튜디오입니다. 잠깐 틈이 날 때 편하게 열어 볼 수 있는 게임을 만듭니다. 무엇을 왜 그렇게 만들었는지, 만들다 막힌 곳과 고친 곳을 숨기지 않고 나누려고 합니다. 게임마다 만드는 과정을 따로 적어 두었습니다.
       </p>
@@ -311,9 +311,6 @@ import { games, sides, pathOf } from '../data/site';
   }
 
   /* 사이드 프로젝트: 처음에는 숨겨 두고, 머리말의 "사이드 프로젝트" 를 누르면 보인다 */
-  .side[hidden] {
-    display: none;
-  }
   .side {
     margin-top: 170px;
     padding: 120px 0 130px;

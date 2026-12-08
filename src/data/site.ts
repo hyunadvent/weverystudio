@@ -5,7 +5,7 @@ export const studio = {
   threads: '',
   business: {
     name: '위베리 (WEVERY)',
-    owner: '박현',
+    owner: 'Hayden',
     number: '786-13-02854',
   },
 };
@@ -21,7 +21,8 @@ export type Project = {
   /** 이름 옆에 붙는 부제 */
   subtitle?: string;
   /** 만드는 과정을 아직 공개하지 않으면 true */
-  stepsHidden?: boolean;
+  /** 상세 페이지를 흐리게 가리고 "만드는 중"만 알린다 */
+  locked?: boolean;
   /** 한 줄 소개 */
   line: string;
   /** 첫 화면에 쓰는 짧은 글 */
@@ -86,7 +87,7 @@ export const projects: Project[] = [
     kind: 'games',
     name: 'Hold & Seek',
     subtitle: 'The Last Rampart',
-    stepsHidden: true,
+    locked: true,
     line: '성벽을 지키고, 안개 낀 땅을 탐험하는 픽셀 게임',
     summary:
       '디펜스에서 성벽을 지킨 만큼 탐색에서 안개를 걷어 낼 수 있습니다. 탐색에서 없애지 못한 몬스터의 근원은 다음 디펜스로 몰려옵니다. 지키는 일과 찾는 일이 서로 이어지는 게임입니다.',
