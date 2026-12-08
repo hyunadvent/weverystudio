@@ -1,0 +1,21 @@
+---
+/** WEVERY 로고에서 배경을 뺀 W 와 반짝이 (머리말·꼬리말용) */
+interface Props {
+  size?: number;
+  class?: string;
+}
+const { size = 34, class: className } = Astro.props;
+---
+
+<svg class={className} width={size} height={size} viewBox="90 120 480 400" aria-hidden="true">
+  <path
+    d="M150 230 L235 430 L320 290 L405 430 L490 230"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="64"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    transform="translate(-10 20)"></path>
+  <path d="M478 140 Q486.64 185.36 532 194 Q486.64 202.64 478 248 Q469.36 202.64 424 194 Q469.36 185.36 478 140Z" fill="#ffd36e"></path>
+  <circle cx="540" cy="268" r="11" fill="#ffd36e"></circle>
+</svg>

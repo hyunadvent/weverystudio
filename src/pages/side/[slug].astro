@@ -1,0 +1,11 @@
+---
+import ProjectPage from '../../components/ProjectPage.astro';
+import { projects, type Project } from '../../data/site';
+
+export function getStaticPaths() {
+  return projects.filter((p) => p.kind === 'side').map((p) => ({ params: { slug: p.slug }, props: { project: p } }));
+}
+const { project } = Astro.props as { project: Project };
+---
+
+<ProjectPage project={project} />

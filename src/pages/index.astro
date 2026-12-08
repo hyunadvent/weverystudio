@@ -1,0 +1,374 @@
+---
+import Base from '../layouts/Base.astro';
+import Starfield from '../components/Starfield.astro';
+import Clip from '../components/Clip.astro';
+import { games, sides, pathOf } from '../data/site';
+---
+
+<Base>
+  <section class="hero">
+    <Starfield />
+    <div class="hero__glow" aria-hidden="true"></div>
+    <svg class="hero__sparkle" viewBox="0 0 160 160" aria-hidden="true">
+      <path d="M80 4 Q92.7 67.3 156 80 Q92.7 92.7 80 156 Q67.3 92.7 4 80 Q67.3 67.3 80 4Z" fill="#ffd36e"></path>
+    </svg>
+    <svg class="hero__dot" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#ffd36e"></circle></svg>
+    <div class="hero__text wrap">
+      <h1>쉽게 즐길 수 있는<br />작은 게임을 만듭니다</h1>
+      <p class="hero__lead">WEVERY는 혼자 꾸려 가는 게임 스튜디오입니다.<br />게임을 만들고, 만드는 과정을 나눕니다.</p>
+      <div class="hero__actions">
+        <a class="btn btn--star" href="https://metelier.weverystudio.com/">메틀리에 해 보기</a>
+        <a class="textlink" href="#games">만든 것 둘러보기</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="games wrap" id="games" aria-labelledby="games-title">
+    <h2 class="section-title" id="games-title">게임</h2>
+    {
+      games.map((g, i) => (
+        <article class:list={['game', { 'game--flip': i % 2 === 1 }]}>
+          <Clip media={g.hero} class="game__clip" />
+          <div class="game__text">
+            <p class="game__status">{g.status}</p>
+            <h3>{g.name}</h3>
+            <p class="game__line">{g.line}</p>
+            <p class="game__summary muted">{g.summary}</p>
+            <div class="game__actions">
+              {g.link && (
+                <a class="btn btn--line" href={g.link.href}>
+                  {g.link.label}
+                </a>
+              )}
+              <a class="textlink" href={pathOf(g)}>
+                만드는 과정 보기
+              </a>
+            </div>
+          </div>
+        </article>
+      ))
+    }
+    <article class="next">
+      <svg class="next__star" viewBox="0 0 160 160" aria-hidden="true">
+        <path d="M80 4 Q92.7 67.3 156 80 Q92.7 92.7 80 156 Q67.3 92.7 4 80 Q67.3 67.3 80 4Z" fill="none" stroke="currentColor" stroke-width="3"></path>
+      </svg>
+      <div>
+        <h3>다음 게임</h3>
+        <p class="muted">아직 이름이 없는 게임을 그리고 있습니다. 보여 드릴 수 있게 되면 이곳에 가장 먼저 올리겠습니다.</p>
+      </div>
+    </article>
+  </section>
+
+  <section class="side" id="side" aria-labelledby="side-title">
+    <div class="wrap">
+      <div class="side__head">
+        <h2 class="section-title" id="side-title">게임 밖에서</h2>
+        <p class="muted">스튜디오의 사이드 프로젝트입니다. 게임은 아니지만, 게임처럼 혼자 설계하고 혼자 만들었습니다.</p>
+      </div>
+      <div class="side__list">
+        {
+          sides.map((s) => (
+            <article class="sidep">
+              <Clip media={s.hero} class="sidep__clip" />
+              <div class="sidep__text">
+                <h3>{s.name}</h3>
+                <p class="sidep__line">{s.line}</p>
+                <p class="muted">{s.summary}</p>
+                <a class="textlink" href={pathOf(s)}>
+                  만든 과정 보기
+                </a>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="studio wrap" id="studio" aria-labelledby="studio-title">
+    <h2 class="section-title" id="studio-title">스튜디오</h2>
+    <div class="studio__body">
+      <p class="studio__big">기획도, 그림도, 코드도 한 사람이 만듭니다.</p>
+      <p class="muted">
+        WEVERY는 1인 게임 스튜디오입니다. 잠깐 틈이 날 때 편하게 열어 볼 수 있는 게임을 만듭니다. 무엇을 왜 그렇게 만들었는지, 만들다 막힌 곳과 고친 곳을 숨기지 않고 나누려고 합니다. 게임마다 만드는 과정을 따로 적어 두었습니다.
+      </p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: max(640px, 100svh);
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+    background: radial-gradient(120% 90% at 50% 32%, #3b2f6e 0%, #241f52 38%, #121433 78%);
+    padding-bottom: clamp(72px, 12vh, 140px);
+  }
+  .hero__glow {
+    position: absolute;
+    right: 6%;
+    top: 12%;
+    width: 46vmin;
+    height: 46vmin;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(255, 211, 110, 0.16), rgba(255, 211, 110, 0));
+    pointer-events: none;
+  }
+  .hero__sparkle {
+    position: absolute;
+    right: calc(6% + 7vmin);
+    top: calc(12% + 7vmin);
+    width: 32vmin;
+    height: 32vmin;
+    filter: drop-shadow(0 0 28px rgba(255, 211, 110, 0.35));
+    animation: glint 1.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s both;
+  }
+  .hero__dot {
+    position: absolute;
+    right: calc(6% + 3vmin);
+    top: calc(12% + 38vmin);
+    width: 3.2vmin;
+    height: 3.2vmin;
+    animation: dot 1s ease-out 1.3s both;
+  }
+  @keyframes glint {
+    0% {
+      transform: scale(0.2) rotate(-40deg);
+      opacity: 0;
+    }
+    55% {
+      transform: scale(1.06) rotate(4deg);
+      opacity: 1;
+    }
+    100% {
+      transform: scale(1) rotate(0);
+      opacity: 1;
+    }
+  }
+  @keyframes dot {
+    from {
+      opacity: 0;
+      transform: scale(0.4);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero__sparkle,
+    .hero__dot {
+      animation: none;
+    }
+  }
+  .hero__text {
+    position: relative;
+  }
+  .hero h1 {
+    font-size: clamp(42px, 7.4vw, 104px);
+    font-weight: 200;
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+  }
+  .hero__lead {
+    margin-top: 28px;
+    font-size: clamp(16px, 1.5vw, 19px);
+    color: var(--haze);
+    max-width: 34em;
+  }
+  .hero__actions {
+    margin-top: 40px;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    flex-wrap: wrap;
+  }
+  @media (max-width: 640px) {
+    .hero__sparkle {
+      width: 38vmin;
+      height: 38vmin;
+      top: 120px;
+      right: 10vw;
+    }
+    .hero__glow {
+      top: 90px;
+      right: 2vw;
+      width: 60vmin;
+      height: 60vmin;
+    }
+    .hero__dot {
+      top: calc(120px + 42vmin);
+      right: 6vw;
+    }
+  }
+
+  .section-title {
+    font-size: clamp(30px, 3.6vw, 46px);
+    font-weight: 300;
+  }
+
+  /* 게임 */
+  .games {
+    padding-top: 140px;
+  }
+  .game {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    gap: clamp(32px, 5vw, 80px);
+    align-items: center;
+    margin-top: 72px;
+  }
+  .game + .game {
+    margin-top: 140px;
+  }
+  .game--flip {
+    grid-template-columns: 5fr 7fr;
+  }
+  .game--flip :global(.game__clip) {
+    order: 2;
+  }
+  .game__status {
+    font-size: 14px;
+    color: var(--star);
+  }
+  .game h3 {
+    margin-top: 10px;
+    font-size: clamp(36px, 4.4vw, 60px);
+    font-weight: 300;
+  }
+  .game__line {
+    margin-top: 10px;
+    font-size: 19px;
+  }
+  .game__summary {
+    margin-top: 22px;
+    max-width: 30em;
+  }
+  .game__actions {
+    margin-top: 32px;
+    display: flex;
+    align-items: center;
+    gap: 26px;
+    flex-wrap: wrap;
+  }
+  .next {
+    margin-top: 140px;
+    padding: 44px 0 0;
+    border-top: 1px solid var(--line);
+    display: flex;
+    gap: 28px;
+    align-items: flex-start;
+  }
+  .next__star {
+    flex: none;
+    width: 46px;
+    height: 46px;
+    color: rgba(255, 211, 110, 0.55);
+    margin-top: 4px;
+  }
+  .next h3 {
+    font-size: 26px;
+  }
+  .next p {
+    margin-top: 8px;
+    max-width: 34em;
+  }
+  @media (max-width: 860px) {
+    .game,
+    .game--flip {
+      grid-template-columns: 1fr;
+      margin-top: 48px;
+    }
+    .game + .game {
+      margin-top: 96px;
+    }
+    .game--flip :global(.game__clip) {
+      order: 0;
+    }
+  }
+
+  /* 사이드 프로젝트 */
+  .side {
+    margin-top: 170px;
+    padding: 120px 0 130px;
+    background: var(--deep);
+    border-block: 1px solid var(--line);
+  }
+  .side__head {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: 40px;
+    align-items: end;
+  }
+  .side__head p {
+    max-width: 32em;
+  }
+  .side__list {
+    margin-top: 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(32px, 5vw, 72px);
+  }
+  .sidep {
+    display: grid;
+    grid-template-columns: minmax(150px, 220px) 1fr;
+    gap: 32px;
+    align-items: center;
+  }
+  /* 영상 바탕이 이 띠의 색과 같아서, 휴대폰 화면만 떠 보이게 테두리를 뺀다 */
+  .sidep :global(.clip) {
+    box-shadow: none;
+  }
+  .sidep h3 {
+    font-size: 30px;
+  }
+  .sidep__line {
+    margin-top: 6px;
+  }
+  .sidep__text .muted {
+    margin-top: 14px;
+    font-size: 15px;
+  }
+  .sidep__text .textlink {
+    display: inline-block;
+    margin-top: 20px;
+    font-size: 15px;
+  }
+  @media (max-width: 980px) {
+    .side__head,
+    .side__list {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 520px) {
+    .sidep {
+      grid-template-columns: 130px 1fr;
+      gap: 20px;
+    }
+  }
+
+  /* 스튜디오 */
+  .studio {
+    padding-top: 150px;
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: 40px;
+  }
+  .studio__big {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(24px, 2.6vw, 34px);
+    line-height: 1.45;
+  }
+  .studio__body .muted {
+    margin-top: 24px;
+    max-width: 34em;
+  }
+  @media (max-width: 860px) {
+    .studio {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

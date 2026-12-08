@@ -1,0 +1,113 @@
+---
+import type { Media } from '../data/site';
+
+/** 소리 없이 되풀이하는 짧은 영상. 화면에 보일 때만 재생하고, 움직임 줄이기 설정이면 멈춰 둔다. */
+interface Props {
+  media: Media;
+  class?: string;
+}
+const { media, class: className } = Astro.props;
+---
+
+<figure class:list={['clip', className, { 'clip--tall': media.tall, 'clip--pixel': media.pixel }]}>
+  <video src={media.src} poster={media.poster} muted loop playsinline preload="none" aria-label={media.label} data-clip></video>
+  <button class="clip__toggle" type="button" aria-label="영상 멈추기" data-clip-toggle>
+    <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect class="clip__pause" x="2" y="1" width="3.5" height="12" rx="1"></rect><rect class="clip__pause" x="8.5" y="1" width="3.5" height="12" rx="1"></rect><path class="clip__play" d="M3 1.5 L12.5 7 L3 12.5 Z"></path></svg>
+  </button>
+</figure>
+
+<style>
+  .clip {
+    position: relative;
+    margin: 0;
+    background: var(--deep);
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow:
+      0 0 0 1px rgba(169, 165, 207, 0.16),
+      0 30px 80px -40px rgba(0, 0, 0, 0.8);
+  }
+  video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+  .clip--tall video {
+    aspect-ratio: 9 / 16;
+  }
+  .clip--pixel video {
+    image-rendering: pixelated;
+  }
+  .clip__toggle {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(13, 15, 41, 0.62);
+    color: var(--moon);
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.2s;
+    backdrop-filter: blur(6px);
+  }
+  .clip:hover .clip__toggle,
+  .clip__toggle:focus-visible,
+  .clip[data-paused] .clip__toggle {
+    opacity: 1;
+  }
+  .clip__toggle svg {
+    fill: currentColor;
+  }
+  .clip__play {
+    display: none;
+  }
+  .clip[data-paused] .clip__play {
+    display: inline;
+  }
+  .clip[data-paused] .clip__pause {
+    display: none;
+  }
+</style>
+
+<script>
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const seen = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        const video = e.target as HTMLVideoElement;
+        const fig = video.closest('.clip') as HTMLElement;
+        if (e.isIntersecting && !fig.dataset.paused) video.play().catch(() => {});
+        else video.pause();
+      }
+    },
+    { threshold: 0.25 },
+  );
+  for (const video of document.querySelectorAll<HTMLVideoElement>('[data-clip]')) {
+    const fig = video.closest('.clip') as HTMLElement;
+    const toggle = fig.querySelector<HTMLButtonElement>('[data-clip-toggle]')!;
+    const setPaused = (paused: boolean) => {
+      if (paused) {
+        fig.dataset.paused = '';
+        video.pause();
+        toggle.setAttribute('aria-label', '영상 재생');
+      } else {
+        delete fig.dataset.paused;
+        video.play().catch(() => {});
+        toggle.setAttribute('aria-label', '영상 멈추기');
+      }
+    };
+    if (still.matches) {
+      fig.dataset.paused = '';
+      toggle.setAttribute('aria-label', '영상 재생');
+      video.preload = 'metadata';
+    }
+    toggle.addEventListener('click', () => setPaused(fig.dataset.paused === undefined));
+    seen.observe(video);
+  }
+</script>

@@ -1,0 +1,365 @@
+---
+import Base from '../layouts/Base.astro';
+import Clip from './Clip.astro';
+import { projects, pathOf, type Project } from '../data/site';
+
+interface Props {
+  project: Project;
+}
+const { project: p } = Astro.props;
+const same = projects.filter((x) => x.kind === p.kind);
+const next = same[(same.indexOf(p) + 1) % same.length];
+const tall = !!p.hero.tall;
+---
+
+<Base title={p.name} description={`${p.name}: ${p.line}. ${p.summary}`} image={p.slug === 'metelier' ? '/media/metelier/og.jpg' : p.hero.poster}>
+  <article class:list={['proj', { 'proj--tall': tall }]}>
+    <header class="proj__head wrap">
+      <p class="proj__kind">{p.kind === 'games' ? '게임' : '사이드 프로젝트'}{p.kind === 'games' && <span class="proj__status">{p.status}</span>}</p>
+      <div class="proj__title">
+        {p.icon && <img class="proj__icon" src={p.icon} alt="" width="72" height="72" />}
+        <h1>{p.name}</h1>
+      </div>
+      <p class="proj__line">{p.line}</p>
+      {
+        p.link && (
+          <a class="btn btn--star proj__cta" href={p.link.href}>
+            {p.link.label}
+          </a>
+        )
+      }
+    </header>
+
+    <div class="proj__hero wrap">
+      <Clip media={p.hero} class="proj__clip" />
+      <div class="proj__intro">
+        <p class="proj__summary">{p.summary}</p>
+        <dl class="proj__features">
+          {
+            p.features.map((f) => (
+              <div>
+                <dt>{f.title}</dt>
+                <dd class="muted">{f.body}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </div>
+
+    {
+      p.more.length > 0 && (
+        <div class="proj__more wrap">
+          {p.more.map((m) => (
+            <div>
+              <Clip media={m} />
+              <p class="proj__caption muted">{m.label}</p>
+            </div>
+          ))}
+        </div>
+      )
+    }
+
+    <section class="proj__steps wrap" aria-labelledby="steps-title">
+      <div class="proj__steps-head">
+        <h2 id="steps-title">만드는 과정</h2>
+        <p class="muted">
+          {p.kind === 'games' ? '어디서 시작해 무엇을 거쳐 왔는지 차례대로 적었습니다.' : '설계서를 먼저 쓰고, 그 설계서를 따라 만들었습니다.'}
+        </p>
+      </div>
+      <ol class="steps">
+        {
+          p.steps.map((s, i) => (
+            <li class="step">
+              <span class="step__no">{i + 1}</span>
+              <h3>{s.title}</h3>
+              <p class="muted">{s.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="proj__stack">
+        <span class="muted">만든 도구</span>
+        {p.stack.join(', ')}
+      </p>
+    </section>
+
+    <section class="proj__shots wrap" aria-labelledby="shots-title">
+      <h2 id="shots-title">화면</h2>
+      <div class:list={['shots', { 'shots--tall': tall }]}>
+        {p.shots.map((s) => <img class:list={{ pixel: s.pixel }} src={s.src} alt={s.alt} loading="lazy" />)}
+      </div>
+      {p.note && <p class="proj__note muted">{p.note}</p>}
+    </section>
+
+    <nav class="proj__next wrap" aria-label="다른 프로젝트">
+      <a href={pathOf(next)}>
+        <span class="muted">{p.kind === 'games' ? '다른 게임' : '다른 사이드 프로젝트'}</span>
+        <strong>{next.name}</strong>
+      </a>
+      <a href={p.kind === 'games' ? '/#side' : '/#games'}>
+        <span class="muted">{p.kind === 'games' ? '게임 밖에서' : '게임'}</span>
+        <strong>{p.kind === 'games' ? '사이드 프로젝트 보기' : '게임 보기'}</strong>
+      </a>
+    </nav>
+  </article>
+</Base>
+
+<style>
+  .proj {
+    padding-top: 150px;
+    background: radial-gradient(90% 520px at 70% 0%, rgba(59, 47, 110, 0.9), rgba(18, 20, 51, 0) 100%);
+  }
+  .proj__kind {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    font-size: 15px;
+    color: var(--haze);
+  }
+  .proj__status {
+    color: var(--star);
+  }
+  .proj__title {
+    margin-top: 16px;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+  }
+  .proj__icon {
+    width: clamp(52px, 6vw, 72px);
+    height: auto;
+    border-radius: 18px;
+  }
+  .proj h1 {
+    font-size: clamp(48px, 7vw, 96px);
+    font-weight: 200;
+    letter-spacing: -0.02em;
+  }
+  .proj__line {
+    margin-top: 14px;
+    font-size: clamp(18px, 1.8vw, 22px);
+  }
+  .proj__cta {
+    margin-top: 32px;
+  }
+
+  .proj__hero {
+    margin-top: 72px;
+  }
+  .proj__intro {
+    margin-top: 72px;
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: clamp(32px, 5vw, 80px);
+  }
+  .proj__summary {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(22px, 2.2vw, 28px);
+    line-height: 1.55;
+  }
+  .proj__features {
+    margin: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 36px 40px;
+  }
+  .proj__features dt {
+    font-weight: 500;
+  }
+  .proj__features dd {
+    margin: 6px 0 0;
+    font-size: 15px;
+  }
+  /* 세로 화면 영상은 옆에 글을 둔다 */
+  .proj--tall .proj__hero {
+    display: grid;
+    grid-template-columns: minmax(220px, 340px) 1fr;
+    gap: clamp(32px, 6vw, 96px);
+    align-items: center;
+  }
+  .proj--tall .proj__intro {
+    margin-top: 0;
+    grid-template-columns: 1fr;
+    gap: 44px;
+  }
+  @media (max-width: 860px) {
+    .proj__intro,
+    .proj--tall .proj__hero {
+      grid-template-columns: 1fr;
+    }
+    .proj--tall :global(.proj__clip) {
+      max-width: 300px;
+    }
+  }
+  @media (max-width: 560px) {
+    .proj__features {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .proj__more {
+    margin-top: 96px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 32px;
+  }
+  .proj__caption {
+    margin-top: 12px;
+    font-size: 14px;
+  }
+
+  /* 만드는 과정: 별을 잇는 선 */
+  .proj__steps {
+    margin-top: 150px;
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: clamp(32px, 5vw, 80px);
+  }
+  .proj__steps h2,
+  .proj__shots h2 {
+    font-size: clamp(30px, 3.6vw, 46px);
+  }
+  .proj__steps-head p {
+    margin-top: 16px;
+    max-width: 22em;
+  }
+  .proj__steps-head {
+    align-self: start;
+    position: sticky;
+    top: 40px;
+  }
+  .steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    position: relative;
+  }
+  .step {
+    position: relative;
+    padding: 0 0 44px 64px;
+  }
+  .step::before {
+    content: '';
+    position: absolute;
+    left: 15px;
+    top: 34px;
+    bottom: -2px;
+    width: 1px;
+    background: linear-gradient(rgba(255, 211, 110, 0.45), rgba(169, 165, 207, 0.15));
+  }
+  .step:last-child::before {
+    display: none;
+  }
+  .step__no {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 31px;
+    height: 31px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 211, 110, 0.55);
+    color: var(--star);
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .step h3 {
+    font-family: var(--sans);
+    font-weight: 500;
+    font-size: 19px;
+    line-height: 1.6;
+  }
+  .step p {
+    margin-top: 6px;
+    max-width: 34em;
+  }
+  .proj__stack {
+    grid-column: 2;
+    padding-top: 28px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    font-size: 15px;
+  }
+  @media (max-width: 860px) {
+    .proj__steps {
+      grid-template-columns: 1fr;
+    }
+    .proj__steps-head {
+      position: static;
+    }
+    .proj__stack {
+      grid-column: 1;
+    }
+  }
+
+  .proj__shots {
+    margin-top: 150px;
+  }
+  .shots {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+  .shots img {
+    width: 100%;
+    border-radius: 6px;
+    box-shadow: 0 0 0 1px rgba(169, 165, 207, 0.16);
+  }
+  .shots img.pixel {
+    image-rendering: pixelated;
+  }
+  .shots--tall {
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 28px;
+  }
+  .shots--tall img {
+    box-shadow: none;
+    border-radius: 0;
+  }
+  .proj__note {
+    margin-top: 20px;
+    font-size: 14px;
+  }
+  @media (max-width: 640px) {
+    .shots {
+      grid-template-columns: 1fr;
+    }
+    .shots--tall {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .proj__next {
+    margin-top: 150px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-top: 1px solid var(--line);
+  }
+  .proj__next a {
+    display: grid;
+    gap: 4px;
+    padding: 36px 0;
+    text-decoration: none;
+  }
+  .proj__next a + a {
+    padding-left: 32px;
+    border-left: 1px solid var(--line);
+  }
+  .proj__next span {
+    font-size: 14px;
+  }
+  .proj__next strong {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(24px, 2.6vw, 34px);
+  }
+  .proj__next a:hover strong {
+    color: var(--star);
+  }
+</style>

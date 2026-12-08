@@ -1,0 +1,307 @@
+---
+import Mark from '../components/Mark.astro';
+import { studio } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+}
+const { title, description = '1인 게임 스튜디오 WEVERY 입니다. 쉽게 즐길 수 있는 미니 게임을 만들고, 만드는 과정을 나눕니다.', image = '/brand/wevery-logo.png' } = Astro.props;
+const fullTitle = title ? `${title} | WEVERY STUDIO` : 'WEVERY STUDIO';
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const isHome = Astro.url.pathname === '/';
+---
+
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#121433" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/brand/wevery-logo.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="WEVERY STUDIO" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(image, Astro.site)} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@200;300;400;500&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <a class="skip" href="#main">본문으로 건너뛰기</a>
+    <header class:list={['top', { 'top--home': isHome }]}>
+      <a class="top__brand" href="/" aria-label="WEVERY STUDIO 처음으로">
+        <Mark size={30} />
+        <span>WEVERY</span>
+      </a>
+      <nav class="top__nav" aria-label="주요 메뉴">
+        <a href="/#games">게임</a>
+        <a href="/#side">사이드 프로젝트</a>
+        <a href="/#studio">스튜디오</a>
+      </nav>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="foot">
+      <div class="foot__inner">
+        <div class="foot__brand">
+          <Mark size={40} />
+          <p>쉽게 즐길 수 있는 작은 게임을 만듭니다.</p>
+        </div>
+        <nav class="foot__links" aria-label="바깥 링크">
+          <a href="https://metelier.weverystudio.com/">메틀리에</a>
+          {studio.threads && <a href={studio.threads}>Threads</a>}
+        </nav>
+        <dl class="foot__biz">
+          <div><dt>상호</dt><dd>{studio.business.name}</dd></div>
+          <div><dt>대표</dt><dd>{studio.business.owner}</dd></div>
+          <div><dt>사업자등록번호</dt><dd>{studio.business.number}</dd></div>
+        </dl>
+        <p class="foot__copy">© WEVERY</p>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --night: #121433;
+    --deep: #0d0f29;
+    --dusk: #3b2f6e;
+    --moon: #f3f1fb;
+    --haze: #a9a5cf;
+    --star: #ffd36e;
+    --line: rgba(169, 165, 207, 0.18);
+    --serif: 'Hahmlet', 'Noto Serif KR', serif;
+    --sans: 'IBM Plex Sans KR', system-ui, sans-serif;
+    --wrap: min(1180px, calc(100vw - 48px));
+    color-scheme: dark;
+  }
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+  html {
+    background: var(--night);
+    scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  body {
+    margin: 0;
+    color: var(--moon);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.75;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--serif);
+    font-weight: 300;
+    line-height: 1.25;
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+  p {
+    margin: 0;
+  }
+  a {
+    color: inherit;
+  }
+  img {
+    max-width: 100%;
+    display: block;
+  }
+  :focus-visible {
+    outline: 2px solid var(--star);
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
+  .wrap {
+    width: var(--wrap);
+    margin-inline: auto;
+  }
+  .muted {
+    color: var(--haze);
+  }
+
+  /* 단추 */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 24px 14px;
+    border-radius: 999px;
+    font-weight: 500;
+    font-size: 16px;
+    text-decoration: none;
+    transition:
+      background 0.2s,
+      color 0.2s,
+      border-color 0.2s;
+  }
+  .btn--star {
+    background: var(--star);
+    color: #1a1638;
+  }
+  .btn--star:hover {
+    background: #ffe09a;
+  }
+  .btn--line {
+    border: 1px solid var(--line);
+    color: var(--moon);
+  }
+  .btn--line:hover {
+    border-color: var(--haze);
+  }
+  .textlink {
+    text-decoration: underline;
+    text-decoration-color: rgba(169, 165, 207, 0.5);
+    text-underline-offset: 5px;
+    text-decoration-thickness: 1px;
+  }
+  .textlink:hover {
+    text-decoration-color: var(--moon);
+  }
+
+  .skip {
+    position: absolute;
+    left: 12px;
+    top: -60px;
+    padding: 8px 14px;
+    background: var(--star);
+    color: #1a1638;
+    z-index: 10;
+    border-radius: 6px;
+  }
+  .skip:focus {
+    top: 12px;
+  }
+
+  /* 머리말 */
+  .top {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: var(--wrap);
+    margin-inline: auto;
+    padding-top: 26px;
+  }
+  .top__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 19px;
+    letter-spacing: 0.08em;
+  }
+  .top__nav {
+    display: flex;
+    gap: 28px;
+    font-size: 15px;
+  }
+  .top__nav a {
+    color: var(--haze);
+    text-decoration: none;
+  }
+  .top__nav a:hover {
+    color: var(--moon);
+  }
+  @media (max-width: 640px) {
+    .top__nav {
+      gap: 16px;
+      font-size: 14px;
+    }
+    .top__nav a:nth-child(2) {
+      display: none;
+    }
+  }
+
+  /* 꼬리말 */
+  .foot {
+    background: var(--deep);
+    border-top: 1px solid var(--line);
+    margin-top: 160px;
+  }
+  .foot__inner {
+    width: var(--wrap);
+    margin-inline: auto;
+    padding: 64px 0 48px;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1.4fr;
+    gap: 40px;
+    font-size: 14px;
+    color: var(--haze);
+  }
+  .foot__brand {
+    display: grid;
+    gap: 14px;
+    color: var(--moon);
+  }
+  .foot__brand p {
+    color: var(--haze);
+  }
+  .foot__links {
+    display: grid;
+    align-content: start;
+    gap: 6px;
+  }
+  .foot__links a {
+    text-decoration: none;
+  }
+  .foot__links a:hover {
+    color: var(--moon);
+  }
+  .foot__biz {
+    margin: 0;
+    display: grid;
+    gap: 4px;
+    align-content: start;
+  }
+  .foot__biz div {
+    display: flex;
+    gap: 12px;
+  }
+  .foot__biz dt {
+    min-width: 7.5em;
+  }
+  .foot__biz dd {
+    margin: 0;
+    color: var(--moon);
+  }
+  .foot__copy {
+    grid-column: 1 / -1;
+    padding-top: 28px;
+    border-top: 1px solid var(--line);
+    font-size: 13px;
+  }
+  @media (max-width: 820px) {
+    .foot__inner {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
