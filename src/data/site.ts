@@ -37,6 +37,8 @@ export type Project = {
   steps: Step[];
   stack: string[];
   shots: Shot[];
+  /** 이름 이야기: word 는 낱말 조각(drop 은 흐리게, op 는 +/=), body 는 설명 */
+  origin?: { word: { t?: string; op?: string; drop?: boolean; name?: boolean }[]; label: string; body: string };
   /** 휴대폰 세로 화면 예시 */
   mobile?: Shot[];
   note?: string;
@@ -47,7 +49,12 @@ export const projects: Project[] = [
     slug: 'metelier',
     kind: 'games',
     name: '메틀리에',
-    line: '3D 화실에서 붓으로 칠하는 그림 색칠',
+    line: '3D 화실에서 붓으로 그림을 색칠하는 게임',
+    origin: {
+      word: [{ t: 'Me' }, { t: 'taverse', drop: true }, { op: '+' }, { t: 'A', drop: true }, { t: 'telier' }, { op: '=' }, { t: 'Metelier', name: true }],
+      label: 'Metaverse 와 Atelier 를 합친 Metelier',
+      body: '메틀리에는 처음에 메타버스(Metaverse) 속 아틀리에(Atelier)를 만들고 싶은 마음으로 기획했습니다. 두 낱말을 합쳐 이름을 지었습니다.',
+    },
     summary:
       '칸을 누르면 채워지는 색칠이 아닙니다. 붓에 물감을 묻혀 칸 안을 직접 문질러 칠합니다. 다 칠한 그림은 내 화실과 전시관에 걸어 둘 수 있어요.',
     status: '베타 공개 중',

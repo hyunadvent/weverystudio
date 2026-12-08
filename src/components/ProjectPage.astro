@@ -23,6 +23,18 @@ const tall = !!p.hero.tall;
       {p.subtitle && <p class="proj__sub">{p.subtitle}</p>}
       <p class="proj__line">{p.line}</p>
       {
+        p.origin && (
+          <div class="origin">
+            <p class="origin__word" aria-label={p.origin.label}>
+              <span aria-hidden="true">
+                {p.origin.word.map((w) => (w.op ? <i>{w.op}</i> : w.drop ? <s>{w.t}</s> : <b class:list={{ origin__name: w.name }}>{w.t}</b>))}
+              </span>
+            </p>
+            <p class="origin__body muted">{p.origin.body}</p>
+          </div>
+        )
+      }
+      {
         p.link && (
           <a class="btn btn--star proj__cta" href={p.link.href}>
             {p.link.label}
@@ -255,6 +267,39 @@ const tall = !!p.hero.tall;
   .proj__line {
     margin-top: 14px;
     font-size: clamp(18px, 1.8vw, 22px);
+  }
+  .origin {
+    margin-top: 28px;
+    max-width: 34em;
+    padding-left: 18px;
+    border-left: 2px solid var(--star);
+  }
+  .origin__word {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: 0.01em;
+  }
+  .origin__word b {
+    font-weight: 700;
+    color: var(--moon);
+  }
+  .origin__word s {
+    text-decoration: none;
+    color: var(--haze);
+    opacity: 0.62;
+  }
+  .origin__word i {
+    font-style: normal;
+    margin: 0 0.5em;
+    color: var(--haze);
+  }
+  .origin__word .origin__name {
+    color: var(--star);
+  }
+  .origin__body {
+    margin-top: 6px;
+    font-size: 15px;
   }
   .proj__cta {
     margin-top: 32px;
