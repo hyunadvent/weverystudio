@@ -28,7 +28,7 @@ import { games, sides, pathOf } from '../data/site';
     <h2 class="section-title" id="games-title">게임</h2>
     {
       games.map((g, i) => (
-        <article class:list={['game', { 'game--flip': i % 2 === 1 }]}>
+        <article class:list={['game', { 'game--flip': i % 2 === 1, 'game--tall': g.hero.tall }]}>
           <Clip media={g.hero} class="game__clip" />
           <div class="game__text">
             <p class="game__status">{g.status}</p>
@@ -244,6 +244,19 @@ import { games, sides, pathOf } from '../data/site';
   .game--flip :global(.game__clip) {
     order: 2;
   }
+  /* 세로 영상 게임은 영상 칸을 휴대폰 폭으로 좁힌다 */
+  .game--tall {
+    grid-template-columns: minmax(220px, 320px) minmax(0, 540px);
+    justify-content: center;
+    gap: clamp(48px, 9vw, 150px);
+  }
+  .game--tall.game--flip {
+    grid-template-columns: minmax(0, 540px) minmax(220px, 320px);
+  }
+  .game--tall :global(.game__clip) {
+    justify-self: center;
+    width: 100%;
+  }
   .game__status {
     font-size: 14px;
     color: var(--star);
@@ -297,8 +310,13 @@ import { games, sides, pathOf } from '../data/site';
     max-width: 34em;
   }
   @media (max-width: 860px) {
+    .game--tall :global(.game__clip) {
+      max-width: 300px;
+    }
     .game,
-    .game--flip {
+    .game--flip,
+    .game--tall,
+    .game--tall.game--flip {
       grid-template-columns: 1fr;
       margin-top: 48px;
     }
