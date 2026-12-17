@@ -106,8 +106,9 @@ export const projects: Project[] = [
     name: '쏙쏙 새치기',
     line: '긴 줄의 틈을 노려 쏙 끼어드는 새치기 게임',
     summary:
-      '줄 선 사람들 사이에 틈이 생기면, 틈 바로 뒷사람이 보지 않는 쪽으로 쏙 끼어듭니다. 보는 쪽으로 가면 들켜서 끝, 머뭇거리면 뒤에서 쫓아오는 사람들에게 붙잡힙니다.',
-    status: '출시 준비 중',
+      '줄 선 사람들 사이에 틈이 생기면, 틈 바로 뒷사람이 보지 않는 쪽으로 쏙 끼어듭니다. 보는 쪽으로 가면 들켜서 끝, 머뭇거리면 뒤에서 쫓아오는 사람들에게 붙잡힙니다. 앱을 설치하지 않아도 토스에서 바로 할 수 있어요.',
+    status: '토스에서 출시',
+    link: { href: 'https://tossminiapp.com/s/hWWPbZNf', label: '토스에서 해 보기' },
     icon: '/media/ssokssok-cut/icon.png',
     hero: { src: '/media/ssokssok-cut/play.mp4', poster: '/media/ssokssok-cut/play.jpg', label: '틈 뒷사람의 시선을 피해 줄 사이로 끼어들고, Perfect를 이어 황금 질주로 한꺼번에 앞사람들을 제치는 플레이', tall: true },
     more: [],
@@ -124,6 +125,7 @@ export const projects: Project[] = [
       { title: '또 하고 싶게', body: '캐릭터마다 다른 능력, 최고 기록에 따라 붙는 새치기 칭호, 모두가 같은 줄로 겨루는 오늘의 줄, 코인으로 여는 테마 줄을 더했습니다.' },
       { title: '재미를 다시 재기', body: '어디서 재미있고 어디서 지루한지 따로 나눠 살펴보고, 질주 시간과 난이도 곡선을 다시 맞췄습니다.' },
       { title: '출시 준비', body: '기록을 서버에 저장하고 운영용 백오피스를 만들었습니다. 게임 등급분류를 받으려고 웹 버전을 Microsoft Store에 제출했습니다.' },
+      { title: '토스에서 출시', body: '토스 앱 안의 미니앱으로 출시했습니다. 앱을 따로 설치하지 않아도 토스에서 바로 할 수 있습니다.' },
     ],
     stack: ['TypeScript', 'Three.js', 'Vite', 'WebAudio', 'Cloudflare Workers'],
     shots: [
@@ -132,7 +134,7 @@ export const projects: Project[] = [
       { src: '/media/ssokssok-cut/screen-3.webp', alt: '새치기 인원과 칭호가 나오는 결과 화면', tall: true },
       { src: '/media/ssokssok-cut/screen-4.webp', alt: '캐릭터를 고르고 시작하는 첫 화면', tall: true },
     ],
-    note: '영상은 개발 빌드를 자동으로 플레이해 녹화했습니다. 출시 전이라 화면과 수치는 바뀔 수 있습니다.',
+    note: '영상은 개발 빌드를 자동으로 플레이해 녹화했습니다.',
   },
   {
     slug: 'hold-and-seek',
